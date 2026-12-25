@@ -465,6 +465,51 @@
 
     .hidden { display: none !important; }
 
+    /* Sprint rules box */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+
+    .gate-card {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 9px 10px;
+    }
+
+    .gate-day {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--yellow);
+      margin-bottom: 3px;
+    }
+
+    .gate-desc {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .rules-list li { margin-bottom: 4px; }
+    .rules-list li:last-child { margin-bottom: 0; }
+    .rules-list strong { color: var(--text); font-weight: 600; }
+
   </style>
 </head>
 <body>
@@ -486,6 +531,34 @@
     <p class="rule-line">
       Submit stays locked until your code passes at least 3 of 4 tests. Hints are available if you get stuck, but each hint deducts points from your score.
     </p>
+
+    <!-- 0. Sprint Rules & Checkpoints -->
+    <section class="panel" id="rules-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">0. sprint rules &amp; checkpoints (read before starting)</h2>
+        <span class="mono muted">8-10 start -> top 3-4 join core</span>
+      </div>
+      <div class="rules-grid">
+        <div class="gate-card">
+          <div class="gate-day">DAY 3 // 23:59</div>
+          <div class="gate-desc">Local dev environment verified + first clean Git commit running the baseline skeleton.</div>
+        </div>
+        <div class="gate-card">
+          <div class="gate-day">DAY 7 // 23:59</div>
+          <div class="gate-desc">Working naive baseline (random search, fault script, or runner) + 5-line log of bottlenecks.</div>
+        </div>
+        <div class="gate-card">
+          <div class="gate-day">DAY 14 // 23:59</div>
+          <div class="gate-desc">Benchmark vs. baseline, reproducible scripts, README, and a 15-min live code walkthrough.</div>
+        </div>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Standalone work:</strong> You own one isolated module during the 14-day sprint—you never wait on someone else's code.</li>
+        <li><strong>Auto-removal:</strong> Missing Day 3 or Day 7 without 24h prior notice means automatic removal from the sprint workspace.</li>
+        <li><strong>No black-box AI code:</strong> Using AI to learn or debug is fine, but you must be able to derive, explain, and edit every line you commit during the Day 14 walkthrough.</li>
+        <li><strong>Clean IP &amp; terms:</strong> The 14-day sprint runs on an open benchmark (unpaid evaluation, no certificates, no fake titles). Top 3-4 who ship get full module ownership, public benchmark/paper co-authorship, and written terms before core work (pilot revenue split / bounty or 4-yr vested founding equity with 1-yr cliff).</li>
+      </ul>
+    </section>
 
     <!-- 1. Role Selection -->
     <section class="panel" id="role-panel">
@@ -680,8 +753,6 @@
     // CONFIGURATION
     // =========================================================================
     const MORROW_CONFIG = { WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbys1AZBvJUk0qnKozk-AOCD4IftR09-BO2Ykh5vHG8ohAUitRLT_gZ93qYN_uyMtz2L/exec" };
-    const IS_LIVE = Boolean(MORROW_CONFIG.WEBHOOK_URL && MORROW_CONFIG.WEBHOOK_URL.trim().length > 0);
-    const INBOX_KEY = "morrow_local_inbox_v2";
 
     // =========================================================================
     // CRYPTO PRNG
